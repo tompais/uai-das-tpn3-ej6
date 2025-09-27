@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:UaiDasTpn3Ej6.Presentation.ViewModels"
+        xmlns:views="using:UaiDasTpn3Ej6.Presentation.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="UaiDasTpn3Ej6.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="1200" Height="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Menú principal -->
+        <Menu Grid.Row="0" Background="LightGray">
+            <MenuItem Header="Gestión">
+                <MenuItem Header="Bandos" Command="{Binding ShowBandosCommand}"/>
+                <MenuItem Header="Jugadores" Command="{Binding ShowJugadoresCommand}"/>
+                <MenuItem Header="Juegos" Command="{Binding ShowJuegosCommand}"/>
+                <Separator/>
+                <MenuItem Header="Asociaciones Juego-Jugador" Command="{Binding ShowJuegoJugadoresCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Base de Datos">
+                <MenuItem Header="Probar Conexión" Command="{Binding TestConnectionCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Ayuda">
+                <MenuItem Header="Acerca de..." />
+            </MenuItem>
+        </Menu>
+
+        <!-- Área de contenido principal (MDI) -->
+        <Border Grid.Row="1" Background="White" BorderBrush="Gray" BorderThickness="1" Margin="5">
+            <ContentControl Content="{Binding CurrentView}">
+                <ContentControl.DataTemplates>
+                    <!-- Template para BandoViewModel -->
+                    <DataTemplate DataType="vm:BandoViewModel">
+                        <views:BandoView/>
+                    </DataTemplate>
+
+                    <!-- Template para JugadorViewModel -->
+                    <DataTemplate DataType="vm:JugadorViewModel">
+                        <views:JugadorView/>
+                    </DataTemplate>
+
+                    <!-- Template para JuegoViewModel -->
+                    <DataTemplate DataType="vm:JuegoViewModel">
+                        <views:JuegoView/>
+                    </DataTemplate>
+
+                    <!-- Template para JuegoJugadorViewModel -->
+                    <DataTemplate DataType="vm:JuegoJugadorViewModel">
+                        <views:JuegoJugadorView/>
+                    </DataTemplate>
+                </ContentControl.DataTemplates>
+            </ContentControl>
+        </Border>
+
+        <!-- Barra de estado -->
+        <Border Grid.Row="2" Background="LightGray" BorderBrush="Gray" BorderThickness="0,1,0,0" Padding="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding ConnectionInfo}" FontSize="12" VerticalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="Sistema de Gestión de Juegos - Clean Architecture con ADO.NET"
+                          FontSize="12" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

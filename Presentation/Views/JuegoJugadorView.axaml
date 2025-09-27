@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:UaiDasTpn3Ej6.Presentation.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="UaiDasTpn3Ej6.Presentation.Views.JuegoJugadorView"
+             x:DataType="vm:JuegoJugadorViewModel">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Título -->
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" 
+                   Text="Gestión de Asociaciones Juego-Jugador" 
+                   FontSize="24" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Selección de juego -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Seleccionar Juego:" FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <ComboBox Grid.Column="0" ItemsSource="{Binding Juegos}"
+                              SelectedItem="{Binding SelectedJuego}"
+                              DisplayMemberBinding="{Binding Nombre}"
+                              Margin="0,0,10,0"/>
+                    <Button Grid.Column="1" Content="Actualizar Juegos" 
+                            Command="{Binding LoadJuegosCommand}"/>
+                </Grid>
+                <TextBlock Text="{Binding JuegoInfo}" FontStyle="Italic" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Lista de jugadores asociados al juego -->
+        <Border Grid.Row="2" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="0,0,10,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Jugadores en el Juego" 
+                           FontSize="14" FontWeight="Bold" 
+                           Background="LightBlue" Padding="5"/>
+                
+                <DataGrid Grid.Row="1" ItemsSource="{Binding JugadoresAsociados}" 
+                          SelectedItem="{Binding SelectedAsociacion}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          GridLinesVisibility="All">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Jugador" Binding="{Binding NombreCompletoJugador}" Width="*"/>
+                        <DataGridTextColumn Header="Bando" Binding="{Binding NombreBando}" Width="120"/>
+                        <DataGridTextColumn Header="Fecha Ingreso" Binding="{Binding FechaIngreso, StringFormat='{}{0:dd/MM/yyyy HH:mm}'}" Width="140"/>
+                        <DataGridCheckBoxColumn Header="Activo" Binding="{Binding Activo}" Width="60"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Panel de gestión de asociaciones -->
+        <Border Grid.Row="2" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" Padding="10">
+            <StackPanel>
+                <TextBlock Text="Gestionar Asociaciones" FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+                
+                <!-- Agregar jugador -->
+                <Border BorderBrush="Green" BorderThickness="1" Padding="10" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="Agregar Jugador al Juego" FontWeight="Bold" Foreground="Green" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Jugadores Disponibles:" Margin="0,0,0,5"/>
+                        <ComboBox ItemsSource="{Binding JugadoresDisponibles}"
+                                  SelectedItem="{Binding SelectedJugadorDisponible}"
+                                  DisplayMemberBinding="{Binding NombreCompleto}"
+                                  Margin="0,0,0,10"/>
+                        
+                        <Button Content="Asociar Jugador" 
+                                Command="{Binding AsociarJugadorCommand}"
+                                Background="Green" Foreground="White"
+                                Height="35"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Remover jugador -->
+                <Border BorderBrush="Red" BorderThickness="1" Padding="10">
+                    <StackPanel>
+                        <TextBlock Text="Remover Jugador del Juego" FontWeight="Bold" Foreground="Red" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="Seleccione un jugador de la lista de la izquierda y haga clic en 'Desasociar'" 
+                                   TextWrapping="Wrap" Margin="0,0,0,10"/>
+                        
+                        <Button Content="Desasociar Jugador Seleccionado" 
+                                Command="{Binding DesasociarJugadorCommand}"
+                                Background="Red" Foreground="White"
+                                Height="35"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Mensaje de estado -->
+        <Border Grid.Row="3" Grid.ColumnSpan="2" Background="LightYellow" 
+                BorderBrush="Orange" BorderThickness="1" Padding="5" Margin="0,10,0,0"
+                IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock Text="{Binding StatusMessage}" FontWeight="Bold"/>
+        </Border>
+
+        <!-- Información de ayuda -->
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <TextBlock Text="Instrucciones:" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBlock Text="1. Seleccione un juego de la lista desplegable superior" FontStyle="Italic"/>
+            <TextBlock Text="2. En la sección verde, seleccione un jugador disponible y haga clic en 'Asociar Jugador'" FontStyle="Italic"/>
+            <TextBlock Text="3. Para remover un jugador, selecciónelo de la lista de la izquierda y use el botón rojo 'Desasociar'" FontStyle="Italic"/>
+            <TextBlock Text="4. Las asociaciones se registran con fecha y hora automáticamente" FontStyle="Italic"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
